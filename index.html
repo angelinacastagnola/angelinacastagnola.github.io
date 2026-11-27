@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angelina Castagnola</title>
+<meta name="description" content="Angelina Castagnola. Creative direction built by architecture. Brand, editorial and experiential work. Los Angeles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial and bold, a fashion magazine laid out by an architect
+   IDEA: a drawing set that became a magazine; every project is a sheet with its own colour world
+   PICTURE: full-bleed colour fields, giant type crossing images, the floor plan in redline on ink
+   COLOUR and TYPE: signal red, ink, plaster, stone, plus one world palette per sheet; Playfair Display (italic for voice), Inter Tight for labels
+   LAYOUT: asymmetric spreads, offset images, vertical sheet numbers, thin drafting rules */
+:root{--red:#6b0f1a;--claret:#c04a58;--ink:#141210;--plaster:#f2eee7;--stone:#d8d0c3;--mute:rgba(20,18,16,.62);
+--black:"Inter Tight",Helvetica,Arial,sans-serif;--serif:"Playfair Display",Didot,"Bodoni 72",Georgia,serif;--sans:"Inter Tight",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--plaster);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}img{display:block;max-width:100%}
+.serif{font-family:var(--serif);font-weight:400}
+.wrap{max-width:1360px;margin:0 auto;padding:0 max(4vw,18px);position:relative}
+.v{position:absolute;writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+
+/* header */
+header{position:absolute;inset:0 0 auto;z-index:30;color:var(--hc,#f2eee7);pointer-events:none}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-top:22px;max-width:none}
+header a{pointer-events:auto}
+.mark,header nav,.clock{font:700 11px/1.25 var(--sans);text-transform:uppercase;letter-spacing:.01em}.mark{text-decoration:none}
+.clock{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+header nav{display:flex;gap:clamp(14px,2.4vw,28px)}
+header nav a{text-decoration:none;padding:0 0 2px;border-bottom:1px solid transparent;white-space:nowrap}.mark{white-space:nowrap}
+header nav a:hover,header nav a:focus-visible,header nav a.on{border-color:currentColor;outline:none}
+
+/* cover: one image, one word */
+.cover{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink);color:var(--plaster)}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.cover::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.35),transparent)}
+.cover::before{content:"";position:absolute;inset:0 0 auto;height:32%;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.38),transparent)}
+.cover .info{position:absolute;left:max(4vw,18px);top:64px;z-index:2;font:700 11px/1.3 var(--sans);text-transform:uppercase;display:grid;gap:14px}
+.cover .info a{text-decoration:none}.cover .info a:hover{text-decoration:underline}
+.cover .cap{position:absolute;right:max(4vw,18px);top:64px;z-index:2;font:700 11px/1.3 var(--sans);text-transform:uppercase;text-align:right;text-decoration:none}
+.cover .cap:hover{text-decoration:underline}
+.cover h1{position:absolute;left:0;right:0;bottom:-.06em;z-index:2;margin:0;font:900 22vw/.8 var(--black);letter-spacing:-.06em;text-align:center;white-space:nowrap;color:var(--plaster)}
+.cover h1 span{display:inline-block}
+/* work: redline plan on ink */
+.work{background:var(--ink);color:var(--plaster);padding:clamp(56px,8vw,120px) 0}
+.work .top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.work h2{grid-column:1/10;font:900 clamp(48px,8vw,128px)/.86 var(--black);margin:0;letter-spacing:-.05em;text-transform:uppercase}
+.work h2 em,.about h2 em,.contact h2 em{font:italic 400 .82em/1 var(--serif);text-transform:none;letter-spacing:-.02em}
+.work h2 em{color:var(--claret)}
+.work .top p{grid-column:9/13;margin:0;font-size:15px;color:rgba(242,238,231,.7)}
+.plan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,3vw,40px);align-items:stretch}
+.plan svg{width:100%;height:auto;display:block}
+.room{cursor:pointer;outline:none}
+.room .fill{fill:transparent;transition:fill .35s}
+.room .wall{fill:none;stroke:var(--plaster);stroke-width:2}
+.room .lbl{font:500 13px var(--sans);fill:var(--plaster);paint-order:stroke;stroke:var(--ink);stroke-width:5px}
+.room .num{font:400 12px var(--sans);fill:rgba(242,238,231,.6)}
+.room:hover .fill,.room:focus-visible .fill,.room.on .fill{fill:url(#hatch)}
+.room:focus-visible .wall,.room.on .wall{stroke:var(--claret)}
+.corr{fill:none;stroke:var(--plaster);stroke-width:2}
+.thin{fill:none;stroke:rgba(242,238,231,.25);stroke-width:1}
+.small{font:400 11px var(--sans);fill:rgba(242,238,231,.55)}
+.peek{display:flex;flex-direction:column;position:relative}
+.peek .img{flex:1;min-height:300px;position:relative;overflow:hidden;background:var(--w,#2a2622)}
+.peek .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.peek .tb{background:var(--plaster);color:var(--ink);padding:20px 22px;margin:-46px 0 0 clamp(16px,6%,48px);position:relative}
+.peek .meta{font-size:13px;color:var(--mute);margin:0 0 4px}
+.peek h3{font-size:clamp(30px,3vw,42px);line-height:1;margin:0 0 8px;font-style:italic}
+.peek p{margin:0 0 14px;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid currentColor;text-decoration:none;font-size:15px;background:none;color:inherit;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--ink);color:var(--plaster);outline:none}
+.list{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;border-top:1px solid rgba(242,238,231,.3)}
+.list a{display:grid;grid-template-columns:5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(242,238,231,.18);text-decoration:none}
+.list .t{font-size:clamp(28px,3.6vw,52px);line-height:1.05;transition:color .25s,padding .25s}
+.list a:hover .t,.list a:focus-visible .t{color:var(--claret);padding-left:14px;font-style:italic}
+.list .n,.list .s{font-size:13px;color:rgba(242,238,231,.6)}.list .s{text-align:right}
+
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-size:14px;
+background:repeating-linear-gradient(45deg,transparent 0 13px,rgba(255,255,255,.14) 13px 14px)}
+.ph span{background:var(--plaster);color:var(--ink);padding:8px 14px}
+
+/* about on stone */
+.about{background:var(--stone);padding:clamp(56px,8vw,120px) 0 0}
+.about .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.about h2{grid-column:1/7;font:900 clamp(48px,7.4vw,118px)/.86 var(--black);margin:0;letter-spacing:-.05em;text-transform:uppercase}
+.about h2 em{display:block;padding-left:18%;color:var(--red)}
+.about h2{grid-row:1}.about .copy{grid-column:7/13;grid-row:1/3}
+.about .planfig{grid-column:1/6;grid-row:2;margin:clamp(24px,4vw,56px) 0 0}.about .planfig img{mix-blend-mode:multiply}.about .planfig figcaption{font-size:13px;margin-top:6px}
+.about .copy p{font-size:clamp(17px,1.35vw,19px);margin:0 0 1.1em;max-width:60ch}
+.about .copy p:first-child{font:500 clamp(21px,1.9vw,27px)/1.3 var(--sans);letter-spacing:-.01em}
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--ink);margin:28px 0 18px}
+.method div{padding:14px 12px 0 0;font-size:15px}.method b{display:block;font-weight:500}.method span{color:var(--mute)}
+.services{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.services li{border:1px solid var(--ink);padding:7px 13px;font-size:14px}
+.drawband{margin-top:clamp(40px,6vw,80px);position:relative}
+.drawband img{width:100%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1)}
+.drawband{padding-top:40px}.drawband span{position:absolute;left:max(4vw,18px);top:12px;font-size:13px}
+
+/* contact */
+.contact{background:var(--red);color:var(--plaster);padding:clamp(56px,8vw,120px) 0 28px}
+.contact h2{font:900 clamp(60px,13vw,210px)/.82 var(--black);margin:0;letter-spacing:-.055em;color:var(--plaster);text-transform:uppercase}
+.contact h2 em{display:block;padding-left:22%}
+.contact .row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:40px;border-top:1px solid rgba(242,238,231,.5);padding-top:18px}
+.contact .links{display:grid;gap:14px;justify-items:end}
+.ig{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.ig svg{width:40px;height:40px;padding:9px;border:1.5px solid currentColor;border-radius:50%;fill:none;stroke:currentColor;stroke-width:2;transition:background .25s,color .25s}
+.ig span{font:700 11px/1.3 var(--sans);text-transform:uppercase;display:grid}.ig b{font:400 clamp(18px,1.8vw,24px)/1.2 var(--serif);text-transform:none;font-style:italic}
+.ig:hover svg,.ig:focus-visible svg{background:var(--plaster);color:var(--red);border-color:var(--plaster)}
+.contact .mail{font-family:var(--serif);font-size:clamp(22px,2.6vw,36px);word-break:break-word}
+.contact p{margin:4px 0;font-size:15px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;margin-top:56px}
+
+/* project sheets */
+.sheet{display:none}
+body.proj .home{display:none}body.proj .sheet{display:block}
+.s-open{background:var(--w);color:var(--wi);min-height:100svh;overflow:hidden}
+.s-open .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr auto;gap:0 18px;padding-top:104px;padding-bottom:40px;min-height:100svh}
+.s-open .no{grid-column:1/4;grid-row:1;font-size:13px;line-height:1.5}
+.s-open .no b{display:block;font:400 clamp(44px,5vw,72px)/1 var(--serif);font-style:italic;color:var(--wa)}
+.s-open figure{grid-column:5/13;grid-row:1/4;margin:0;position:relative;min-height:420px;background:rgba(0,0,0,.08)}
+.s-open figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s-open h1{text-shadow:0 2px 40px rgba(0,0,0,.18);grid-column:1/13;grid-row:3;align-self:end;z-index:2;margin:0 0 -.08em;font:900 clamp(56px,12vw,200px)/.8 var(--black);letter-spacing:-.055em;color:var(--wt);text-transform:uppercase}
+.s-open .tb{grid-column:10/13;grid-row:1;z-index:3;align-self:start;justify-self:end;width:min(100%,340px);background:var(--plaster);color:var(--ink);margin:-1px -1px 0 0;position:relative}
+.s-open .tb div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:9px 14px;border-top:1px solid var(--ink);font-size:13px}
+.s-open .tb div:first-child{border-top:0}.s-open .tb dt{color:var(--mute)}.s-open .tb dd{margin:0}
+.s-body{background:var(--w2);color:var(--wi2);padding:clamp(48px,7vw,104px) 0}
+.pull{font:italic 400 clamp(36px,5.6vw,88px)/1.02 var(--serif);margin:0 0 clamp(40px,6vw,80px);max-width:16ch;letter-spacing:-.015em}
+.pull::before{content:"";display:block;width:64px;border-top:2px solid var(--wa);margin-bottom:22px}
+.spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);align-items:start}
+:where(.spread figure){margin:0}.spread figure{position:relative}
+.spread img{width:100%;height:100%;object-fit:cover}
+.spread figcaption{font-size:12px;margin-top:8px;opacity:.7}
+.f-a{grid-column:1/9}.f-a .im{aspect-ratio:16/10}
+.f-b{grid-column:9/13;margin-top:clamp(60px,12vw,180px)}.f-b .im{aspect-ratio:4/5}
+.f-c{grid-column:2/7;margin-top:clamp(20px,3vw,40px)}.f-c .im{aspect-ratio:1/1}
+.f-d{grid-column:7/13;margin-top:clamp(80px,14vw,200px)}.f-d .im{aspect-ratio:16/10}
+.f-t1,.f-t2,.f-t3{grid-column:span 4}.f-t1 .im,.f-t2 .im,.f-t3 .im{aspect-ratio:3/4}.f-t2{margin-top:clamp(40px,7vw,110px)}.f-t3{margin-top:clamp(80px,14vw,220px)}
+.f-h{grid-column:3/11;margin-top:clamp(40px,6vw,80px)}.f-h .im{aspect-ratio:4/5}
+.f-s{grid-column:1/5;margin-top:clamp(40px,6vw,80px)}.f-s .im{aspect-ratio:4/5}
+.f-m{grid-column:6/13;margin-top:clamp(40px,6vw,80px)}.f-m .im{aspect-ratio:4/3}
+.f-l{grid-column:1/7;margin-top:clamp(40px,6vw,80px)}.f-l .im{aspect-ratio:4/5}.f-r{grid-column:7/13;margin-top:clamp(120px,14vw,220px)}.f-r .im{aspect-ratio:4/5}
+.f-w{grid-column:1/13;margin-top:clamp(40px,6vw,80px)}.f-w .im{aspect-ratio:21/9}
+.spread .draw .im{background:transparent}.spread .draw img{mix-blend-mode:multiply}.spread .draw img{object-fit:contain;padding:clamp(8px,2vw,24px)}
+.spread .flat .im{aspect-ratio:auto}.spread .flat img{height:auto}
+.spread .im{position:relative;overflow:hidden}.spread .im img{position:absolute;inset:0}.spread .flat .im img{position:static}.f-e{grid-column:1/13;margin-top:clamp(40px,6vw,80px)}
+.spread .ph{background-color:rgba(0,0,0,.06)}
+.story{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:clamp(56px,8vw,112px);border-top:1px solid currentColor;padding-top:22px}
+.story h2{grid-column:1/5;font:italic 400 clamp(26px,2.6vw,36px)/1.1 var(--serif);margin:0}
+.story .txt{grid-column:5/12}
+.story p{font-size:clamp(17px,1.35vw,19px);margin:0 0 1em;max-width:62ch}
+.steps{list-style:none;padding:0;margin:0 0 1em;display:grid;gap:14px}.steps li{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:10px;font-size:clamp(17px,1.35vw,19px)}.steps b{font:italic 400 1.3em/1 var(--serif);color:var(--wa)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 0}
+.tags li{border:1px solid currentColor;padding:6px 12px;font-size:14px}
+.pager{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--plaster)}
+.pager a{padding:clamp(28px,4vw,48px) max(4vw,18px);text-decoration:none;display:block}
+.pager a+a{border-left:1px solid rgba(242,238,231,.25);text-align:right}
+.pager small{display:block;opacity:.6;font-size:13px}.pager span{font:italic 400 clamp(28px,3.6vw,52px)/1.05 var(--serif)}
+.pager a:hover span{color:var(--claret)}
+
+@media (max-width:900px){
+ .work h2,.work .top p{grid-column:1/13}
+ .plan{grid-template-columns:minmax(0,1fr)}
+ .about h2,.about .copy{grid-column:1/13}.about .copy{grid-row:2}.about .planfig{grid-row:3;grid-column:1/13;max-width:520px}
+ .s-open figure{grid-column:3/13}.s-open .no{grid-column:1/3}
+ .s-open .tb{grid-column:8/13}
+ .story h2,.story .txt{grid-column:1/13}
+ .method{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+ .contact .links{justify-items:start}
+ .clock{display:none}
+ header nav{gap:12px}
+ .s-open .wrap{padding-top:84px}
+ .s-open figure{grid-column:1/13;grid-row:2;min-height:300px}
+ .s-open h1{text-shadow:0 2px 40px rgba(0,0,0,.18);grid-row:3;margin-top:-.5em}
+ .s-open .tb{grid-column:1/13;grid-row:4}
+ .s-open .no{grid-column:1/13;margin-bottom:28px}
+ .cover .cap{top:auto;bottom:24vw;}
+ .cover .info{top:58px}
+ .f-a,.f-b,.f-c,.f-d,.f-e,.f-t1,.f-t2,.f-t3,.f-h,.f-s,.f-m,.f-w,.f-l,.f-r{grid-column:1/13;margin-top:0}
+ .s-open figure{grid-row:2}.s-open .tb{grid-column:1/13;grid-row:4;justify-self:stretch;width:auto;margin:16px 0 0}
+ .list a{grid-template-columns:minmax(0,1fr)}.list .s{text-align:left}
+ .pager{grid-template-columns:1fr}.pager a+a{border-left:0;border-top:1px solid rgba(242,238,231,.25);text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="mark" href="#top">Angelina Castagnola</a>
+ <span class="clock" id="clock"></span>
+ <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="home">
+ <section class="cover">
+  <img src="img/home-cover.jpg" alt="Editorial portrait in a tartan tie and knit vest from the Vivienne Westwood collection launch concept">
+  <div class="info">
+   <span>Creative direction<br>built by architecture</span>
+   <span>Brand. Editorial. Experiential.<br>Worlds you can walk into.</span>
+   <span><a href="#work">Enter the plan</a><br><a href="#contact">Let's build</a><br><a href="https://www.instagram.com/angelina.castagnola/" target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+  <a class="cap" href="#westwood">Sheet A-105<br>Vivienne Westwood<br>Self-initiated concept</a>
+  <h1 aria-label="Castagnola"><span id="fit">CASTAGNOLA</span></h1>
+ </section>
+
+ <section class="work" id="work"><div class="wrap">
+  <div class="top"><h2>The work, <em>as a plan.</em></h2><p>Five rooms off one corridor. Step into a room to see its world, or read the index below.</p></div>
+  <div class="plan">
+   <svg viewBox="0 0 720 520" role="group" aria-label="Floor plan of projects">
+    <defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#c04a58" stroke-width="2.4"/></pattern></defs>
+    <g class="thin"><rect x="20" y="20" width="680" height="480"/><line x1="20" y1="34" x2="700" y2="34"/></g>
+    <path class="corr" d="M40 236 H680 M40 284 H96 M144 284 H316 M364 284 H560 M608 284 H680 M40 236 V284 M680 236 V284"/>
+    <text x="360" y="265" text-anchor="middle" class="small">corridor</text>
+    <g id="rooms"></g>
+    <g class="thin"><path d="M360 500 l-8 -14 h16 z"/></g><text x="372" y="497" class="small">entry</text>
+   </svg>
+   <aside class="peek" aria-live="polite">
+    <div class="img" id="peekImg"></div>
+    <div class="tb"><p class="meta" id="peekMeta"></p><h3 class="serif" id="peekTitle"></h3><p id="peekLine"></p><a class="btn" id="peekGo" href="#agnona">Open sheet</a></div>
+   </aside>
+  </div>
+  <ul class="list" id="list"></ul>
+ </div></section>
+
+ <section class="about" id="about">
+  <div class="wrap grid">
+   <h2>Sequence before <em>aesthetics.</em></h2>
+   <div class="copy">
+    <p>I read a brand's full history and the politics behind it, not just its logo, and translate that reading into something physical and spatial, not a moodboard.</p>
+    <p>I build campaign worlds from concepts meant to shake things up. I hold a Master of Architecture from SCI-Arc (2023). That training continued in Italy, where I earned a scholarship to YAcademy's architecture-for-fashion program and designed a pop-up store for the Italian luxury house Agnona as designer, creative director and art director.</p>
+    <p>Today I work at the point before production begins, where a brand's photography, spaces, campaigns and customer experience become one recognizable world.</p>
+    <div class="method">
+     <div><b>Sequence</b><span>before aesthetics</span></div><div><b>Movement</b><span>before composition</span></div>
+     <div><b>Atmosphere</b><span>before decoration</span></div><div><b>Context</b><span>before object</span></div>
+    </div>
+    <ul class="services" aria-label="Services"><li>Experiential marketing</li><li>Activations and pop-ups</li><li>Campaigns</li><li>Venue scouting</li><li>Art production</li><li>Photo shot lists</li><li>Visual identity</li></ul>
+   </div>
+   <figure class="planfig"><img src="img/agnona-plan.jpg" alt="Floor plan of the Agnona pop-up store"><figcaption>Agnona pop-up, floor plan</figcaption></figure>
+  </div>
+  <div class="drawband"><span>Agnona pop-up, section</span><img src="img/agnona-section.jpg" alt="Section drawing of the Agnona pop-up store"></div>
+ </section>
+</div>
+
+<div class="sheet" id="sheet"></div>
+
+<section class="contact" id="contact"><div class="wrap">
+ <h2>Let's build <em>the world.</em></h2>
+ <div class="row">
+  <div><p>Open to Art Director and Creative Director roles, and to select brand projects.</p><p>Los Angeles</p></div>
+  <div class="links">
+   <a class="mail" href="mailto:angelina@angelinacastagnola.com">angelina@angelinacastagnola.com</a>
+   <a class="ig" href="https://www.instagram.com/angelina.castagnola/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Instagram<b>@angelina.castagnola</b></span></a>
+  </div>
+ </div>
+ <div class="foot"><span>Angelina Castagnola, creative direction built by architecture</span><span>Self-initiated concepts are labeled on each sheet.</span></div>
+</div></section>
+</main>
+
+<script>
+{
+/* ===== CONTENT: edit projects here =====
+   w: opener colour, wt: title colour, wi: opener text, wa: accent, w2/wi2: body colours */
+const P=[
+ {id:"agnona",sheet:"A-101",title:"Agnona",type:"Pop-up store",status:"YAcademy program, Italy",role:"Designer, Creative Director, Art Director",
+  premise:"Architecture that behaves like a textile.",
+  line:"A pop-up assembled, layered and crafted like the cloth itself.",
+  c:{w:"#2b1f17",wt:"#efe6d8",hc:"#efe6d8",wi:"#efe6d8",wa:"#c9a37a",w2:"#efe6d8",wi2:"#1d150d"},
+  story:["The pop-up was designed as assembled, layered and crafted, exploring how architecture can behave like a textile. Every element reflects Agnona's heritage, where craftsmanship, fiber and subtlety define the experience.",
+   "Five sculptural pieces display Agnona's fibers: vicuña, alpaca, cashmere, linen and wool. The fibers hang from each sculpture, and beside each one sits the product made from it, a jacket, a dress.",
+   "Two curves let guests roam freely from sculpture to wall assembly to product, and stay awhile. A center corridor carries them into the next space, flooded with fiber, design and Agnona's history."],
+  tags:["Vicuña","Alpaca","Cashmere","Linen","Wool","Material wall assemblies","Shade louvres"],
+  cover:"agnona-street.jpg",
+  imgs:[["agnona-interior.jpg","Interior, fiber sculptures","f-a"],["agnona-plan.jpg","Floor plan","f-b draw"],["agnona-materials.jpg","Material palette","f-c"],["agnona-night.jpg","The street at dusk","f-d"],["agnona-street.jpg","Street approach","f-w"],["agnona-axo.jpg","Axonometric","f-m draw"],["agnona-section.jpg","Section","f-e draw flat"]],
+  room:{d:"M60 140 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0 M138 150 a72 72 0 1 0 144 0 a72 72 0 1 0 -144 0",lx:170,ly:150}},
+ {id:"merit",sheet:"A-102",title:"The Merit Room",type:"Beauty space",status:"Self-initiated concept for Merit Beauty",role:"Creative Director, Designer",
+  premise:"Beauty is not performed. It is felt.",
+  line:"An intimate space designed to slow down, touch, and remember.",
+  c:{w:"#5a3a24",wt:"#f6ecdf",hc:"#f6ecdf",wi:"#f6ecdf",wa:"#d9b48a",w2:"#f3ebe0",wi2:"#2e1c10"},
+  story:["Beauty is not performed. It is felt. An intimate space designed to slow down, touch, and remember."],
+  steps:[["01","Arrival. A corridor of nested arches. Raw plaster, warm cedar. No signage."],["02","Texture bar. A freestanding travertine counter. Every formula, no mirrors."],["03","Mirror moment. One oversized mirror. One product, applied in silence."],["04","The threshold. Cedar, sandalwood, warm skin, diffused at the door. Guests carry it home."]],
+  tags:["Raw plaster","Warm cedar","Travertine","Scent"],
+  cover:"merit-cover.jpg",
+  imgs:[["merit-route.jpg","Guest route","f-a draw"],["merit-interior.jpg","Interior","f-b"],["merit-touch.jpg","Touch","f-s"],["merit-cover.jpg","The pavilion","f-h"]],
+  room:{d:"M300 220 V110 a60 60 0 0 1 120 0 V220 Z",lx:360,ly:150}},
+ {id:"milani",sheet:"A-103",title:"The Getting Ready Room",type:"Milani Cosmetics activation",status:"Self-initiated concept for Milani Cosmetics",role:"Creative Director, Designer",
+  premise:"Before we go.",
+  line:"A beauty experience celebrating the moments we share before a night out.",
+  c:{w:"#6e0f16",wt:"#f4e6d6",hc:"#f4e6d6",wi:"#f4e6d6",wa:"#d4a34a",w2:"#f4e6d6",wi2:"#2a0a0c"},
+  story:["A beauty experience celebrating the moments we share before a night out. Friends get ready together at the vanity, and the product lives right there under the lights.","Get ready together."],
+  tags:["Vanity bulbs","Satin pajamas","Lipstick red","Gold"],
+  cover:"milani-cover.jpg",
+  imgs:[["milani-campaign.jpg","Campaign","f-a"],["milani-vanity.jpg","At the vanity","f-b"],["milani-sketch.jpg","Concept sketch","f-m"],["milani-cover.jpg","Getting ready together","f-w"],["milani-board.jpg","Campaign system","f-w"]],
+  room:{d:"M470 50 H670 V220 H470 Z",lx:570,ly:140}},
+ {id:"drained-pool",sheet:"A-104",title:"The Drained Pool",type:"Black-tie dinner",status:"Self-initiated concept",role:"Creative Director",
+  premise:"Black-tie dinner in an empty pool.",
+  line:"A black-tie dinner set inside an empty swimming pool.",
+  c:{w:"#9fcfcc",wt:"#13302f",hc:"#13302f",wi:"#13302f",wa:"#f08a2b",w2:"#f7f1e3",wi2:"#13302f"},
+  story:["The summer symbol, the pool, is just a shell when emptied. A black-tie dinner set inside an empty swimming pool: formality in odd places, for couture.","Ivory silk duchess satin against cracked, sun-bleached pool tile. Ivory and faded aqua, with one tangerine accent."],
+  tags:["Ivory silk duchess satin","Sun-bleached pool tile","Ivory","Faded aqua","Tangerine"],
+  cover:"pool-portrait.jpg",pos:"50% 12%",
+  imgs:[["pool-stairs.jpg","The descent","f-t1"],["pool-cover.jpg","Dinner, from the deck","f-t2"],["pool-ladder.jpg","Down the steps","f-t3"],["pool-waiter.jpg","Service","f-l"],["pool-portrait.jpg","On the ladder","f-r"]],
+  room:{d:"M60 300 H330 V470 H60 Z M90 330 H300 V440 H90 Z",lx:195,ly:390}},
+ {id:"westwood",sheet:"A-105",title:"Vivienne Westwood",type:"Collection launch",status:"Self-initiated concept for Vivienne Westwood",role:"Creative Director, Designer",
+  premise:"Velvet against scaffolding.",
+  line:"A pop-up where tailoring is staged like a still life and the window is never just a window.",
+  c:{w:"#1f2a22",wt:"#ece6dc",hc:"#ece6dc",wi:"#ece6dc",wa:"#c0262f",w2:"#e9e4dc",wi2:"#1a1d1b"},
+  story:["Velvet and raw scaffolding in the same frame, a tailored blazer staged like a still life, against curtains that belong in an opera house.","Not polish alone, but contrast. The grit that makes the craft hit harder. Luxury isn't about removing the world. It's about reframing it, where the window is never just a window."],
+  tags:["Velvet","Scaffolding","Tartan","Checkerboard floors","Galvanized pipe rails"],
+  cover:"westwood-cover.jpg",
+  imgs:[["westwood-cage.jpg","The steel cage","f-t1"],["westwood-salon.jpg","The salon","f-t2"],["westwood-walk.jpg","Checkerboard","f-t3"],["westwood-sketch.jpg","Plan and ceiling sketch","f-s draw"],["westwood-rail.jpg","Pipe rails","f-m"],["westwood-cover.jpg","Tartan and chandelier","f-h"]],
+  room:{d:"M380 300 H670 V470 H380 Z M440 470 V490 H610 V470",lx:525,ly:390}}
+];
+/* ===== end content ===== */
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ph=t=>`<div class="ph"><span>${esc(t)} images in progress</span></div>`;
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+const first=p=>p.cover||(p.imgs[0]&&p.imgs[0][0]);
+
+document.getElementById("rooms").innerHTML=P.map(p=>`
+ <g class="room" tabindex="0" role="link" data-id="${p.id}" aria-label="${esc(p.sheet+' '+p.title)}">
+  <path class="fill" d="${p.room.d}" fill-rule="evenodd"/><path class="wall" d="${p.room.d}"/>
+  <text class="num" x="${p.room.lx}" y="${p.room.ly-10}" text-anchor="middle">${p.sheet}</text>
+  <text class="lbl" x="${p.room.lx}" y="${p.room.ly+8}" text-anchor="middle">${esc(p.title)}</text>
+ </g>`).join("");
+document.getElementById("list").innerHTML=P.map(p=>`<li><a href="#${p.id}"><span class="n">${p.sheet}</span><span class="t serif">${esc(p.title)}</span><span class="s">${esc(p.status)}</span></a></li>`).join("");
+
+const peek=id=>{const p=byId[id],f=first(p),box=document.getElementById("peekImg");
+ document.querySelectorAll(".room").forEach(r=>r.classList.toggle("on",r.dataset.id===id));
+ box.style.setProperty("--w",p.c.w);
+ box.innerHTML=f?`<img src="img/${f}" alt="${esc(p.title)}">`:ph(p.title);
+ document.getElementById("peekMeta").textContent=p.sheet+", "+p.status;
+ document.getElementById("peekTitle").textContent=p.title;
+ document.getElementById("peekLine").textContent=p.line;
+ document.getElementById("peekGo").href="#"+p.id;};
+document.querySelectorAll(".room").forEach(r=>{
+ r.addEventListener("mouseenter",()=>peek(r.dataset.id));
+ r.addEventListener("focus",()=>peek(r.dataset.id));
+ r.addEventListener("click",()=>{location.hash=r.dataset.id});
+ r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();location.hash=r.dataset.id}});
+});
+peek("agnona");
+
+const sheet=p=>{const i=P.indexOf(p),prev=P[(i+P.length-1)%P.length],next=P[(i+1)%P.length],f=first(p);
+ const g=p.imgs.length?p.imgs.map(([file,cap,k])=>`<figure class="${k}"><div class="im"><img src="img/${file}" alt="${esc(p.title+', '+cap)}" loading="lazy"></div><figcaption>${esc(cap)}</figcaption></figure>`).join("")
+  :`<figure class="f-a"><div class="im">${ph(p.title)}</div></figure><figure class="f-b"><div class="im">${ph(p.title)}</div></figure>`;
+ return `<section class="s-open"><div class="wrap">
+   <div class="no">Sheet<b>${p.sheet}</b>${esc(p.type)}</div>
+   <figure>${f?`<img src="img/${f}" alt="${esc(p.title)}" style="object-position:${p.pos||"50% 50%"}">`:ph(p.title)}</figure>
+   <h1>${esc(p.title)}</h1>
+   <dl class="tb"><div><dt>Project</dt><dd>${esc(p.type)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)}</dd></div><div><dt>Role</dt><dd>${esc(p.role)}</dd></div><div><dt>Drawn by</dt><dd>Angelina Castagnola</dd></div></dl>
+  </div></section>
+  <section class="s-body"><div class="wrap">
+   <p class="pull">${esc(p.premise)}</p>
+   <div class="spread">${g}</div>
+   <div class="story"><h2>The idea</h2><div class="txt">${p.story.map(s=>`<p>${esc(s)}</p>`).join("")}${p.steps?`<ol class="steps">${p.steps.map(([n,t])=>`<li><b>${n}</b><span>${esc(t)}</span></li>`).join("")}</ol>`:""}${p.tags.length?`<ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}</div></div>
+  </div></section>
+  <nav class="pager" aria-label="Sheets"><a href="#${prev.id}"><small>Previous sheet, ${prev.sheet}</small><span>${esc(prev.title)}</span></a><a href="#${next.id}"><small>Next sheet, ${next.sheet}</small><span>${esc(next.title)}</span></a></nav>`;};
+
+const route=()=>{const h=location.hash.slice(1),p=byId[h],sh=document.getElementById("sheet");
+ document.body.classList.toggle("proj",!!p);
+ document.querySelectorAll("header nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+ document.body.style.setProperty("--hc",p?p.c.hc:"#f2eee7");
+ if(p){sh.innerHTML=sheet(p);for(const[k,v]of Object.entries(p.c))sh.style.setProperty("--"+k,v);document.title=p.title+", Angelina Castagnola";window.scrollTo(0,0);}
+ else{document.title="Angelina Castagnola";const el=h&&document.getElementById(h);if(el)el.scrollIntoView();}
+};
+window.addEventListener("hashchange",route);route();
+const ck=document.getElementById("clock");
+const tick=()=>{try{const d=new Date();const t=d.toLocaleTimeString("en-GB",{timeZone:"America/Los_Angeles",hour12:false});const dt=d.toLocaleDateString("en-GB",{timeZone:"America/Los_Angeles",day:"2-digit",month:"short",year:"numeric"}).toUpperCase();ck.textContent="Los Angeles "+t+" – "+dt;}catch(e){ck.textContent="Los Angeles"}};
+tick();setInterval(tick,1000);
+const fit=document.getElementById("fit");
+const doFit=()=>{if(!fit||!fit.offsetWidth)return;const h1=fit.parentElement;h1.style.fontSize="";const w=document.documentElement.clientWidth;const cur=parseFloat(getComputedStyle(h1).fontSize);h1.style.fontSize=(cur*w*1.0/fit.offsetWidth)+"px";};
+const fitRO=new ResizeObserver(doFit);fitRO.observe(document.documentElement);if(document.fonts)document.fonts.ready.then(doFit);
+}
+</script>
+</body>
+</html>
